@@ -100,7 +100,12 @@ public class OrderService {
         List<Map<String, Object>> mostBuyingProducts = productCounts.entrySet().stream()
             .sorted(Map.Entry.<Long, Long>comparingByValue().reversed())
             .limit(5)
-            .map(e -> Map.of("productId", e.getKey(), "count", e.getValue()))
+            .map(e -> {
+                Map<String, Object> map = new HashMap<>();
+                map.put("productId", e.getKey());
+                map.put("count", e.getValue());
+                return map;
+            })
             .collect(Collectors.toList());
         
         Map<String, Object> stats = new HashMap<>();
@@ -131,7 +136,12 @@ public class OrderService {
         List<Map<String, Object>> bestSellingProducts = productSales.entrySet().stream()
             .sorted(Map.Entry.<Long, Long>comparingByValue().reversed())
             .limit(5)
-            .map(e -> Map.of("productId", e.getKey(), "count", e.getValue()))
+            .map(e -> {
+                Map<String, Object> map = new HashMap<>();
+                map.put("productId", e.getKey());
+                map.put("count", e.getValue());
+                return map;
+            })
             .collect(Collectors.toList());
         
         Map<String, Object> stats = new HashMap<>();

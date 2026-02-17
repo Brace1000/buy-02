@@ -6,9 +6,9 @@
 
     <parent>
         <groupId>com.ecommerce</groupId>
-        <artifactId>ecommerce-platform</artifactId>
+        <artifactId>ecommerce-backend</artifactId>
         <version>1.0.0</version>
-        <relativePath>../../pom.xml</relativePath>
+        <relativePath>../pom.xml</relativePath>
     </parent>
 
     <artifactId>cart-service</artifactId>

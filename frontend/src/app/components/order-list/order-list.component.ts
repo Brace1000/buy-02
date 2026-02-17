@@ -1,9 +1,13 @@
 import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { OrderService } from '../../services/order.service';
 import { Order } from '../../models/order.model';
 
 @Component({
   selector: 'app-order-list',
+  standalone: true,
+  imports: [CommonModule, FormsModule],
   templateUrl: './order-list.component.html',
   styleUrls: ['./order-list.component.css']
 })

@@ -1,10 +1,10 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Routes } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
 import { AppComponent } from './app/app.component';
 
-const routes = [
-  { path: '', redirectTo: '/products', pathMatch: 'full' },
+const routes: Routes = [
+  { path: '', redirectTo: '/products', pathMatch: 'full' as const },
   { path: 'products', loadComponent: () => import('./app/components/product-list/product-list.component').then(m => m.ProductListComponent) },
   { path: 'cart', loadComponent: () => import('./app/components/cart/cart.component').then(m => m.CartComponent) },
   { path: 'checkout', loadComponent: () => import('./app/components/checkout/checkout.component').then(m => m.CheckoutComponent) },
